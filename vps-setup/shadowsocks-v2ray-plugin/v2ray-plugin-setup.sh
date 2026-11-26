@@ -21,6 +21,6 @@ curl -fsSL "https://github.com/shadowsocks/v2ray-plugin/releases/download/${TAG}
 BIN=$(find "$TMP" -type f -name 'v2ray-plugin*' | head -n1)
 [ -n "$BIN" ] || { echo "Binary not found in archive" >&2; exit 1; }
 
-sha256sum "$BIN"   # запишите хеш, чтобы сверять при обновлениях
+sha256sum "$BIN"
 sudo install -m 755 "$BIN" /usr/local/bin/v2ray-plugin
 v2ray-plugin -version
